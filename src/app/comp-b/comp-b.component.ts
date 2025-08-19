@@ -8,9 +8,21 @@ import { CarService } from '../carservices';
 })
 export class CompBComponent {
  Timings : any;
+ PaymentB : any;
+ getCarlist:any;
   constructor(private carservice:CarService){
     this.Timings = this.carservice.getAvailableSlots()
 
+    this.carservice.moneyEventEmitter.subscribe((result) =>{
+      console.log("From compB:" + result);
+      this.PaymentB = result;
+    })
+
+  }
+
+  evtHydDetails(){
+    this.getCarlist= this.carservice.getAllInfo("Hyderabad");
+     
   }
 
   

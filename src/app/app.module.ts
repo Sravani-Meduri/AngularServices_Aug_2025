@@ -5,6 +5,8 @@ import { AppComponent } from './app.component';
 import { CompAComponent } from './comp-a/comp-a.component';
 import { CarService } from './carservices';
 import { CompBComponent } from './comp-b/comp-b.component';
+import { CompCComponent } from './comp-c/comp-c.component';
+import { hydCarService } from './hydcarservices';
 
 
 
@@ -12,12 +14,13 @@ import { CompBComponent } from './comp-b/comp-b.component';
   declarations: [
     AppComponent,
     CompAComponent,
-    CompBComponent
+    CompBComponent,
+    CompCComponent
   ],
   imports: [
     BrowserModule
   ],
-  providers:[CarService],
+  providers:[CarService, hydCarService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

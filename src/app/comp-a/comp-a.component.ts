@@ -13,8 +13,18 @@ export class CompAComponent {
 
   }
 mechlist : any;
+carList: any;
   getMechList(){
     this.mechlist = this.carservice.getMechList();
 
+  }
+
+  eventsendMoney(){
+    let yourpaymentmoney = "1000Rs";
+    this.carservice.getPaymentDetails(yourpaymentmoney);
+  }
+
+  getInfoOfBangalore(){
+    this.carList= this.carservice.getAllInfo("Bangalore");
   }
 }
